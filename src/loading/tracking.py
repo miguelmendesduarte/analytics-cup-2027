@@ -1,4 +1,4 @@
-"""Player and ball positions from the broadcast tracking data (10 frames per second)."""
+"""Player and ball positions from the broadcast tracking data."""
 
 import itertools
 import json
@@ -8,6 +8,8 @@ from typing import Any
 import pandas as pd
 
 from ..core.config import Settings
+
+FRAMES_PER_SECOND = 10
 
 
 class FrameMismatchError(ValueError):

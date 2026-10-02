@@ -17,7 +17,10 @@ When code is ready to verify, say which make target to run, then wait for my out
 
 ## One step at a time
 
-Finish one task, show me the diff, stop. Don't chain tasks together unless I say so.
+Finish one task, stop. Don't chain tasks together unless I say so.
+
+One edit per tool call, never several in parallel: if I reject one, I shouldn't have to reject
+the ones that follow. Don't paste diffs into the chat — I review changes in the editor.
 
 Tell me what's debatable about what you just wrote. I want to argue with the decisions, not
 discover them later. If I push back and you still think you're right, say so and why —
