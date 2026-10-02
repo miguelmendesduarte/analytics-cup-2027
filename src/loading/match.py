@@ -1,10 +1,17 @@
 """Match metadata: teams, players, pitch size and playing direction."""
 
-from typing import Literal
+from typing import Any, Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, model_validator
 
 from ..core.config import Settings
+
+
+class Kit(BaseModel):
+    """The kit a team wore in the match, as hex colours."""
+
+    jersey_color: str
+    number_color: str
 
 
 class Team(BaseModel):
@@ -12,6 +19,7 @@ class Team(BaseModel):
 
     id: int
     short_name: str
+    kit: Kit
 
 
 class Player(BaseModel):
@@ -33,6 +41,15 @@ class Match(BaseModel):
     away_team: Team
     home_team_side: list[Literal["left_to_right", "right_to_left"]]  # one per period
     players: list[Player]
+
+    @model_validator(mode="before")
+    @classmethod
+    def _nest_kits(cls, data: dict[str, Any]) -> dict[str, Any]:
+        return {
+            **data,
+            "home_team": {**data["home_team"], "kit": data["home_team_kit"]},
+            "away_team": {**data["away_team"], "kit": data["away_team_kit"]},
+        }
 
 
 def load_match(settings: Settings, match_id: int) -> Match:
