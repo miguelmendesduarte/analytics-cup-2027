@@ -46,13 +46,14 @@ repos:
           - types-pyyaml
           - numpy
           - matplotlib
+          - pandas-stubs
 
   - repo: https://github.com/crate-ci/typos
     rev: v1.50.2
     hooks:
       - id: typos
         language: python
-        args: ["--exclude", "data/**"]
+        args: ["--exclude", "data/**", "--exclude", "*.ipynb"]
         pass_filenames: false
 
   - repo: https://github.com/gitleaks/gitleaks
@@ -65,3 +66,8 @@ repos:
     hooks:
       - id: bandit
         exclude: ^tests/
+  
+  - repo: https://github.com/kynan/nbstripout
+    rev: 0.9.1
+    hooks:
+      - id: nbstripout
