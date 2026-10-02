@@ -1,4 +1,4 @@
-# Analytics Cup 2026: Football - Defensive Positioning
+# Analytics Cup 2027: Football - Defensive Positioning
 
 How can tracking and contextual data help us better understand the way players and teams defend?
 
