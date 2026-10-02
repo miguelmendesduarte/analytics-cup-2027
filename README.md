@@ -8,6 +8,16 @@ Explore team shape, spacing, pressure, compactness, marking, defensive decision-
 
 Detect the "pressure trigger" of each team.
 
+## Data
+
+The project uses the [SkillCorner open data](https://github.com/SkillCorner/opendata) (20 A-League 2024/25 matches). It is not committed to this repo. Download it into `data/` with (requires [Git LFS](https://git-lfs.com), ~2 GB):
+
+```bash
+git lfs install
+git clone --depth 1 https://github.com/SkillCorner/opendata.git
+mv opendata/data data && rm -rf opendata
+```
+
 ## Submission
 
 - YouTube video of at most one minute summarising and elevator-pitching your project, presented and voiced by you or your teammate.
