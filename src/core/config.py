@@ -42,6 +42,16 @@ class Settings(BaseSettings):
         description="Directory for storing application data.",
     )
 
+    # Processing
+    build_up_tail_seconds: float = Field(
+        default=2.0,
+        ge=0,
+        description=(
+            "Seconds kept after a build-up phase ends, so presses that end the"
+            " build-up are not cut off."
+        ),
+    )
+
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
