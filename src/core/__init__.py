@@ -1,1 +1,1 @@
-"""Shared infrastructure: settings, exceptions, logging, etc."""
+"""Shared infrastructure: settings and logging."""
