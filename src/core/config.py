@@ -38,7 +38,7 @@ class Settings(BaseSettings):
 
     # Paths
     data_dir: Path = Field(
-        default=Path("./data"),
+        default=Path(__file__).resolve().parents[2] / "data",
         description="Directory for storing application data.",
     )
 
