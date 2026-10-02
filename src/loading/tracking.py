@@ -43,8 +43,9 @@ def load_tracking(
 
     Returns:
         One row per object per frame, with columns `frame`, `period` (`<NA>` outside
-        play), `player_id` (`<NA>` for the ball), `x`, `y` and `is_detected`. Frames
-        with no players (replays, close-ups) contribute only a ball row.
+        play), `timestamp` (match clock, restarting at 45:00 in the second half),
+        `player_id` (`<NA>` for the ball), `x`, `y` and `is_detected`. Frames with no
+        players (replays, close-ups) contribute only a ball row.
 
     Raises:
         FileNotFoundError: If the tracking file is not in the data directory.
@@ -72,6 +73,7 @@ def load_tracking(
                 {
                     "frame": expected,
                     "period": frame["period"],
+                    "timestamp": frame["timestamp"],
                     "player_id": o["player_id"],
                     "x": o["x"],
                     "y": o["y"],
@@ -85,5 +87,6 @@ def load_tracking(
         raise MissingFramesError(path, frame_start, frame_end, n_frames)
     df = pd.DataFrame(rows)
     df["period"] = df["period"].astype("Int64")
+    df["timestamp"] = pd.to_timedelta(df["timestamp"])
     df["player_id"] = df["player_id"].astype("Int64")
     return df
