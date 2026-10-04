@@ -18,6 +18,7 @@ class Team(BaseModel):
     """A team as described in the match metadata."""
 
     id: int
+    name: str
     short_name: str
     kit: Kit
 
