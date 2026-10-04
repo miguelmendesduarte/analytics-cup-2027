@@ -1,6 +1,6 @@
 """Collective presses: a defence holding shape that suddenly jumps forward together."""
 
-from typing import Any
+from typing import Any, cast
 
 import pandas as pd
 
@@ -171,6 +171,42 @@ def _size(
         "n_new": len(set(pressers["player_id"]) - already_active),
         "peak_kmh": float(pressers["forward_kmh"].max()),
     }
+
+
+def jog_starts(
+    settings: Settings, tracking: pd.DataFrame, press: pd.Series
+) -> dict[int, int]:
+    """When each player in a press started jogging forward.
+
+    Args:
+        settings: Application settings.
+        tracking: The press's segment tracking, as returned by `segment_tracking`.
+        press: A row of `detect_presses`.
+
+    Returns:
+        For every player pressing within `press_window_seconds` of the press start,
+        the first frame of the jogging-forward run that made him a presser. It falls
+        before the press start for players already moving.
+    """
+    states = defender_states(settings, tracking)
+    start = int(press["start_frame"])
+    window = states["frame"].between(
+        start, start + _frames(settings.press_window_seconds)
+    )
+    starts = {}
+    for player_id, player in states.groupby("player_id"):
+        pressing = player.loc[window[player.index] & player["pressing"], "frame"]
+        if pressing.empty:
+            continue
+        before = player[player["frame"] <= pressing.min()]
+        not_jogging = before.loc[
+            before["forward_kmh"] < settings.press_jog_kmh, "frame"
+        ]
+        run_start = (
+            not_jogging.max() + 1 if not not_jogging.empty else before["frame"].min()
+        )
+        starts[cast(int, player_id)] = int(run_start)
+    return starts
 
 
 def _apply_gap(candidates: list[dict[str, Any]], gap: int) -> list[dict[str, Any]]:
