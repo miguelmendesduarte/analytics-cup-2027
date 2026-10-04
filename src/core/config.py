@@ -52,6 +52,57 @@ class Settings(BaseSettings):
         ),
     )
 
+    # Press detection
+    press_max_active: int = Field(
+        default=3,
+        ge=0,
+        description="Most defending players that may be active while the defence holds shape.",
+    )
+    press_hold_seconds: float = Field(
+        default=1.0,
+        gt=0,
+        description="How long the defence must hold shape before a press.",
+    )
+    press_jog_kmh: float = Field(
+        default=7.0,
+        gt=0,
+        description=(
+            "The walking/jogging boundary of Bradley et al. (2009). Below it in any"
+            " direction, a player holds position; at or above it forward, he is"
+            " jogging forward."
+        ),
+    )
+    press_sustain_seconds: float = Field(
+        default=1.0,
+        gt=0,
+        description="How long a player must keep jogging forward to count as pressing.",
+    )
+    press_min_new: int = Field(
+        default=2,
+        ge=1,
+        description=(
+            "Fewest players who were holding position that must jog forward together."
+        ),
+    )
+    press_window_seconds: float = Field(
+        default=3.0,
+        gt=0,
+        description="Time after the hold within which the press must form.",
+    )
+    press_gap_seconds: float = Field(
+        default=10.0,
+        ge=0,
+        description="Shortest time between two presses by the same team.",
+    )
+    press_restart_settle_seconds: float = Field(
+        default=3.0,
+        ge=0,
+        description=(
+            "Time after a restart before a press may start, as everyone moves when"
+            " play resumes."
+        ),
+    )
+
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
