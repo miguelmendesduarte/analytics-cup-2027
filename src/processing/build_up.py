@@ -3,6 +3,7 @@
 import pandas as pd
 
 from ..core.config import Settings
+from ..loading.events import load_events
 from ..loading.match import Match, load_match
 from ..loading.phases import load_phases
 from ..loading.tracking import FRAMES_PER_SECOND, load_tracking
@@ -16,6 +17,7 @@ COLUMNS = [
     "attacking_team_id",
     "defending_team_id",
     "attacking_direction",
+    "starts_from_restart",
 ]
 
 
@@ -32,11 +34,13 @@ def build_up_segments(settings: Settings, match_id: int) -> pd.DataFrame:
 
     Returns:
         One row per segment, with columns `match_id`, `phase_index`, `frame_start`,
-        `frame_end` (tail included), `attacking_team_id`, `defending_team_id` and
-        `attacking_direction`.
+        `frame_end` (tail included), `attacking_team_id`, `defending_team_id`,
+        `attacking_direction` and `starts_from_restart` (throw-in, goal kick, free
+        kick or corner: everyone starts moving when play resumes).
     """
     match = load_match(settings, match_id)
     phases = load_phases(settings, match_id)
+    events = load_events(settings, match_id)
     build_ups = phases[phases["team_in_possession_phase_type"] == "build_up"]
     tail = round(settings.build_up_tail_seconds * FRAMES_PER_SECOND)
 
@@ -63,8 +67,20 @@ def build_up_segments(settings: Settings, match_id: int) -> pd.DataFrame:
             "attacking_team_id": attacking,
             "defending_team_id": defending,
             "attacking_direction": attacking_direction(match, attacking, half),
+            "starts_from_restart": _starts_from_restart(events, int(phase["index"])),
         })
     return pd.DataFrame(rows, columns=COLUMNS)
+
+
+def _starts_from_restart(events: pd.DataFrame, phase_index: int) -> bool:
+    possessions = events[
+        (events["phase_index"] == phase_index)
+        & (events["event_type"] == "player_possession")
+    ]
+    # No possession to tell how it started: treat it as a restart, the cautious side.
+    if possessions.empty:
+        return True
+    return not bool(pd.isna(possessions["game_interruption_before"].iloc[0]))
 
 
 def segment_tracking(settings: Settings, segment: pd.Series) -> pd.DataFrame:
