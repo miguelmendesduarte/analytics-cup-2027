@@ -18,6 +18,7 @@ PRESS_COLUMNS = [
     "defending_team_id",
     "start_frame",
     "formed_frame",
+    "pressers",
     "n_pressing",
     "n_new",
     "peak_kmh",
@@ -92,8 +93,8 @@ def detect_presses(settings: Settings, match_id: int) -> pd.DataFrame:
     Returns:
         One row per press, with columns `PRESS_COLUMNS`: the frame the hold breaks
         (`start_frame`) and the frame the press is formed; then, over the
-        `press_window_seconds` after the start, how many defenders pressed
-        (`n_pressing`), how many of them joined from holding position (`n_new`) and
+        `press_window_seconds` after the start, the ids of the defenders who pressed
+        (`pressers`), how many they were (`n_pressing`), how many of them joined from holding position (`n_new`) and
         the fastest forward speed among them (`peak_kmh`).
     """
     segments = build_up_segments(settings, match_id).sort_values("frame_start")
@@ -167,6 +168,7 @@ def _size(
     ]
     pressers = after[after["player_id"].isin(after.loc[after["pressing"], "player_id"])]
     return {
+        "pressers": sorted(int(pid) for pid in pressers["player_id"].unique()),
         "n_pressing": int(pressers["player_id"].nunique()),
         "n_new": len(set(pressers["player_id"]) - already_active),
         "peak_kmh": float(pressers["forward_kmh"].max()),
