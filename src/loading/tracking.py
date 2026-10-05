@@ -1,7 +1,7 @@
 """Player and ball positions from the broadcast tracking data."""
 
-import itertools
 import json
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -62,27 +62,26 @@ def load_tracking(
     )
     rows: list[dict[str, Any]] = []
     n_frames = 0
-    with path.open(encoding="utf-8") as f:
-        # Line N holds frame N, so skip to the range without parsing earlier lines.
-        lines = itertools.islice(f, frame_start, frame_end + 1)
-        for expected, line in enumerate(lines, start=frame_start):
-            frame = json.loads(line)
-            if frame["frame"] != expected:
-                raise FrameMismatchError(path, expected, frame["frame"])
-            n_frames += 1
-            objects = [{**frame["ball_data"], "player_id": None}, *frame["player_data"]]
-            rows.extend(
-                {
-                    "frame": expected,
-                    "period": frame["period"],
-                    "timestamp": frame["timestamp"],
-                    "player_id": o["player_id"],
-                    "x": o["x"],
-                    "y": o["y"],
-                    "is_detected": o["is_detected"],
-                }
-                for o in objects
-            )
+    # Line N holds frame N, so take the range without parsing other lines.
+    lines = _lines(path)[frame_start : frame_end + 1]
+    for expected, line in enumerate(lines, start=frame_start):
+        frame = json.loads(line)
+        if frame["frame"] != expected:
+            raise FrameMismatchError(path, expected, frame["frame"])
+        n_frames += 1
+        objects = [{**frame["ball_data"], "player_id": None}, *frame["player_data"]]
+        rows.extend(
+            {
+                "frame": expected,
+                "period": frame["period"],
+                "timestamp": frame["timestamp"],
+                "player_id": o["player_id"],
+                "x": o["x"],
+                "y": o["y"],
+                "is_detected": o["is_detected"],
+            }
+            for o in objects
+        )
 
     # A Git LFS pointer file (3 lines) ends up here rather than failing to parse.
     if n_frames != frame_end - frame_start + 1:
@@ -92,3 +91,10 @@ def load_tracking(
     df["timestamp"] = pd.to_timedelta(df["timestamp"])
     df["player_id"] = df["player_id"].astype("Int64")
     return df
+
+
+@lru_cache(maxsize=1)
+def _lines(path: Path) -> list[str]:
+    # A match is loaded build-up by build-up: read its file once, not each time.
+    with path.open(encoding="utf-8") as f:
+        return f.readlines()
