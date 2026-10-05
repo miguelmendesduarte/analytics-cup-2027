@@ -40,7 +40,7 @@ def build_up_segments(settings: Settings, match_id: int) -> pd.DataFrame:
     """
     match = load_match(settings, match_id)
     phases = load_phases(settings, match_id)
-    events = load_events(settings, match_id)
+    open_play = _open_play_phases(load_events(settings, match_id))
     build_ups = phases[phases["team_in_possession_phase_type"] == "build_up"]
     tail = round(settings.build_up_tail_seconds * FRAMES_PER_SECOND)
 
@@ -67,20 +67,29 @@ def build_up_segments(settings: Settings, match_id: int) -> pd.DataFrame:
             "attacking_team_id": attacking,
             "defending_team_id": defending,
             "attacking_direction": attacking_direction(match, attacking, half),
-            "starts_from_restart": _starts_from_restart(events, int(phase["index"])),
+            "starts_from_restart": int(phase["index"]) not in open_play,
         })
     return pd.DataFrame(rows, columns=COLUMNS)
 
 
-def _starts_from_restart(events: pd.DataFrame, phase_index: int) -> bool:
-    possessions = events[
-        (events["phase_index"] == phase_index)
-        & (events["event_type"] == "player_possession")
-    ]
-    # No possession to tell how it started: treat it as a restart, the cautious side.
-    if possessions.empty:
-        return True
-    return not bool(pd.isna(possessions["game_interruption_before"].iloc[0]))
+def _open_play_phases(events: pd.DataFrame) -> set[int]:
+    """The phases that start in open play rather than from a restart.
+
+    A phase starts in open play when nothing stopped play before its first
+    possession (SkillCorner's `game_interruption_before` is empty). Phases with no
+    possession are left out, so they count as restarts: the cautious side, as it
+    only delays press detection.
+
+    Args:
+        events: Events of the match, in time order, as returned by `load_events`.
+
+    Returns:
+        The `phase_index` of each phase that starts in open play.
+    """
+    possessions = events[events["event_type"] == "player_possession"]
+    first = possessions.drop_duplicates("phase_index")  # events are in time order
+    open_play = first.loc[first["game_interruption_before"].isna(), "phase_index"]
+    return set(open_play.astype(int))
 
 
 def segment_tracking(settings: Settings, segment: pd.Series) -> pd.DataFrame:
