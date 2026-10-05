@@ -6,10 +6,9 @@ from matplotlib.animation import FuncAnimation
 from matplotlib.artist import Artist
 
 from ..loading.match import Match
-from .pitch import PLAYER_SIZE, FrameArtists, pitch_figure
+from .pitch import FrameArtists, highlight_rings, pitch_figure
 
 FRAME_INTERVAL_MS = 100  # tracking is 10 frames per second, so this plays in real time
-HIGHLIGHT_COLOR = "#d6248a"  # magenta: clashes with neither the pitch nor the kits
 
 
 def animate_play(
@@ -35,15 +34,7 @@ def animate_play(
     fig, ax = pitch_figure(match)
     plt.close(fig)  # otherwise notebooks also show the empty figure
     artists = FrameArtists(ax, match, events)
-    rings = ax.scatter(
-        [],
-        [],
-        s=PLAYER_SIZE * 2.1,
-        facecolors="none",
-        edgecolors=HIGHLIGHT_COLOR,
-        linewidths=3,
-        zorder=6,
-    )
+    rings = highlight_rings(ax)
     frames = dict(list(tracking.groupby("frame")))
 
     def draw(frame: int) -> list[Artist]:

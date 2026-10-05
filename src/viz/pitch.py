@@ -3,6 +3,7 @@
 import matplotlib.pyplot as plt
 import pandas as pd
 from matplotlib.axes import Axes
+from matplotlib.collections import PathCollection
 from matplotlib.colors import to_rgba
 from matplotlib.figure import Figure
 from matplotlib.text import Text
@@ -17,6 +18,7 @@ PITCH_COLOR = "#3d8b37"  # not "grass": its texture bloats animations
 PLAYER_SIZE = 300
 BALL_SIZE = 40
 UNDETECTED_ALPHA = 0.5  # players off camera, whose position SkillCorner extrapolated
+HIGHLIGHT_COLOR = "#d6248a"  # magenta: clashes with neither the pitch nor the kits
 
 
 class FrameNotLoadedError(ValueError):
@@ -144,6 +146,26 @@ class FrameArtists:
             f" {self._match.away_team.short_name}"
             f"   {_clock(rows['timestamp'].iloc[0])}"
         )
+
+
+def highlight_rings(ax: Axes) -> PathCollection:
+    """Empty magenta rings, to place around highlighted players with `set_offsets`.
+
+    Args:
+        ax: Axes with a pitch drawn on them.
+
+    Returns:
+        The rings' artist.
+    """
+    return ax.scatter(
+        [],
+        [],
+        s=PLAYER_SIZE * 2.1,
+        facecolors="none",
+        edgecolors=HIGHLIGHT_COLOR,
+        linewidths=3,
+        zorder=6,
+    )
 
 
 def plot_frame(
