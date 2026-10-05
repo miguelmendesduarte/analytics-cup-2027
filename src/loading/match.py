@@ -53,6 +53,18 @@ class Match(BaseModel):
         }
 
 
+def match_ids(settings: Settings) -> list[int]:
+    """The ids of the matches in the data directory, in order.
+
+    Args:
+        settings: Application settings.
+
+    Returns:
+        SkillCorner match ids.
+    """
+    return sorted(int(path.name) for path in (settings.data_dir / "matches").iterdir())
+
+
 def load_match(settings: Settings, match_id: int) -> Match:
     """Load the metadata of a match.
 
