@@ -210,3 +210,6 @@ __marimo__/
 
 # Competition data (see README for download instructions)
 data/
+
+# Blind-check clips: rebuilt by `scripts/blind_check.py clips`
+blind_check/clips/
