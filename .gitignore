@@ -212,4 +212,4 @@ __marimo__/
 data/
 
 # Blind-check clips: rebuilt by `scripts/blind_check.py clips`
-blind_check/clips/
+docs/blind_check/clips/
