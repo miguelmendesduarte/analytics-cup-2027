@@ -1,4 +1,4 @@
-"""Collective presses: a defence holding shape that suddenly jumps forward together."""
+"""Triggered presses: a defence holding shape that suddenly jumps forward together."""
 
 from typing import Any, cast
 
@@ -75,10 +75,26 @@ def defender_states(settings: Settings, tracking: pd.DataFrame) -> pd.DataFrame:
     ]
 
 
-def detect_presses(settings: Settings, match_id: int) -> pd.DataFrame:
-    """Find the collective presses in a match's build-ups.
+def holding_shape(settings: Settings, states: pd.DataFrame) -> pd.Series:
+    """Whether the defence holds its shape, frame by frame.
 
-    A press starts the moment a hold breaks (the defence holds shape: at most
+    Args:
+        settings: Application settings.
+        states: Defender states, as returned by `defender_states`.
+
+    Returns:
+        A boolean Series indexed by frame: true when, for the last
+        `press_hold_seconds`, at most `press_max_active` defenders were active.
+    """
+    n_active = states.groupby("frame")["active"].sum()
+    held = (n_active <= settings.press_max_active).astype(int)
+    return held.rolling(_frames(settings.press_hold_seconds)).min() == 1
+
+
+def detect_triggered_presses(settings: Settings, match_id: int) -> pd.DataFrame:
+    """Find the triggered presses in a match's build-ups.
+
+    A triggered press starts the moment a hold breaks (the defence holds shape: at most
     `press_max_active` defenders faster than `press_jog_kmh`, in any direction, for
     `press_hold_seconds`) after which, within `press_window_seconds`, at least
     `press_min_new` defenders who were holding position throughout the hold are
@@ -91,7 +107,7 @@ def detect_presses(settings: Settings, match_id: int) -> pd.DataFrame:
         match_id: SkillCorner match id.
 
     Returns:
-        One row per press, with columns `PRESS_COLUMNS`: the frame the hold breaks
+        One row per triggered press, with columns `PRESS_COLUMNS`: the frame the hold breaks
         (`start_frame`) and the frame the press is formed; then, over the
         `press_window_seconds` after the start, the ids of the defenders who pressed
         (`pressers`), how many they were (`n_pressing`), how many of them joined from holding position (`n_new`) and
@@ -124,14 +140,12 @@ def _segment_candidates(
     if segment["starts_from_restart"]:
         earliest += _frames(settings.press_restart_settle_seconds)
 
-    counts = states.groupby("frame").agg(
-        n_active=("active", "sum"), n_pressing=("pressing", "sum")
-    )
-    holding_shape = (counts["n_active"] <= settings.press_max_active).astype(int)
-    hold_ends = counts.index[(holding_shape.rolling(hold).min() == 1).to_numpy()]
+    held = holding_shape(settings, states)
+    hold_ends = held.index[held.to_numpy()]
+    n_pressing = states.groupby("frame")["pressing"].sum()
 
     candidates = []
-    for formed in counts.index[counts["n_pressing"] >= settings.press_min_new]:
+    for formed in n_pressing.index[n_pressing >= settings.press_min_new]:
         # The hold must end before the pressers started jogging.
         ends = hold_ends[
             (hold_ends >= formed - window) & (hold_ends <= formed - sustain)
@@ -178,12 +192,12 @@ def _size(
 def jog_starts(
     settings: Settings, tracking: pd.DataFrame, press: pd.Series
 ) -> dict[int, int]:
-    """When each player in a press started jogging forward.
+    """When each player in a triggered press started jogging forward.
 
     Args:
         settings: Application settings.
         tracking: The press's segment tracking, as returned by `segment_tracking`.
-        press: A row of `detect_presses`.
+        press: A row of `detect_triggered_presses`.
 
     Returns:
         For every player pressing within `press_window_seconds` of the press start,

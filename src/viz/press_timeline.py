@@ -1,4 +1,4 @@
-"""Chart of a press: each defending player's forward speed around the press start."""
+"""Chart of a triggered press: each defending player's forward speed around its start."""
 
 from typing import cast
 
@@ -53,10 +53,10 @@ def common_name(team: Team) -> str:
     return COMMON_NAMES.get(team.name, team.name)
 
 
-def plot_press_timeline(
+def plot_triggered_press_timeline(
     settings: Settings, match: Match, tracking: pd.DataFrame, press: pd.Series
 ) -> Figure:
-    """Plot each defending player's forward speed from before to after a press starts.
+    """Plot each defending player's forward speed around a triggered press's start.
 
     Players who press are coloured by whether they joined from holding position or
     were already moving (in any direction) before the press; the others are
@@ -66,7 +66,7 @@ def plot_press_timeline(
         settings: Application settings.
         match: Metadata of the match.
         tracking: The press's segment tracking, as returned by `segment_tracking`.
-        press: A row of `detect_presses`.
+        press: A row of `detect_triggered_presses`.
 
     Returns:
         The figure.
@@ -122,7 +122,7 @@ def plot_press_timeline(
     ax.text(
         0.08,
         0.97,
-        "Press starts",
+        "Triggered press starts",
         transform=top_of_chart,
         color=INK,
         fontsize=10,

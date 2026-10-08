@@ -1,4 +1,5 @@
-"""Our presses next to SkillCorner's on-ball engagements and pressing chains."""
+"""Our triggered presses next to SkillCorner's on-ball engagements and pressing
+chains."""
 
 import pandas as pd
 
@@ -17,15 +18,16 @@ ENGAGEMENT_COLUMNS = [
 ]
 
 
-def press_engagements(
+def triggered_press_engagements(
     settings: Settings, match_id: int, presses: pd.DataFrame
 ) -> pd.DataFrame:
-    """SkillCorner's on-ball engagements by each press's pressers, within its window.
+    """On-ball engagements by each triggered press's pressers, within its window.
 
     Args:
         settings: Application settings.
         match_id: SkillCorner match id.
-        presses: The match's presses, as returned by `detect_presses`.
+        presses: The match's triggered presses, as returned by
+            `detect_triggered_presses`.
 
     Returns:
         One row per engagement that starts within `press_window_seconds` of a press

@@ -1,9 +1,10 @@
-"""Blind check: does a person watching agree with the press detector?
+"""Blind check: does a person watching agree with the triggered-press detector?
 
-Writes unlabelled 6 s clips of build-ups: detected presses, near misses (a hold
-breaks but only one player joins from holding position) and random moments. The
-judge answers, for each clip, whether the defending team presses together, without
-knowing which clips the detector flagged; then the answers are scored.
+Writes unlabelled 6 s clips of build-ups: detected triggered presses, near misses
+(a hold breaks but only one player joins from holding position) and random
+moments. The judge answers, for each clip, whether the defending team presses
+together, without knowing which clips the detector flagged; then the answers are
+scored.
 
     uv run python scripts/blind_check.py clips   # write the clips and an answer sheet
     uv run python scripts/blind_check.py score   # score the filled answer sheet
@@ -24,18 +25,17 @@ from src.loading.match import load_match, match_ids
 from src.loading.tracking import FRAMES_PER_SECOND, load_tracking
 from src.processing.build_up import build_up_segments
 from src.processing.direction import Direction, normalise_direction
-from src.processing.press import detect_presses
+from src.processing.press import detect_triggered_presses
 from src.viz.animation import animate_play
 
 OUT_DIR = Path(__file__).resolve().parents[1] / "docs" / "blind_check"
 SEED = 2027
 N_PRESSES, N_NEAR_MISSES, N_RANDOM = 15, 8, 7
 HALF_CLIP = 3 * FRAMES_PER_SECOND  # frames either side of the clip's centre
-APART = (
-    10 * FRAMES_PER_SECOND
-)  # near misses and random moments stay this far from presses
+APART = 10 * FRAMES_PER_SECOND  # near misses and random moments stay this far away
 
-# Presses the judge already watched while the detector was built: (match, start frame).
+# Triggered presses the judge already watched while the detector was built:
+# (match, start frame).
 SEEN = {
     (1899585, 28578), (1899585, 40699), (1925299, 7475), (1925299, 25233),
     (1927964, 1448), (1927964, 23139), (1927964, 36346), (1953632, 3605),
@@ -132,7 +132,7 @@ def score() -> None:
     print(f"Cohen's kappa: {_kappa(judge, detector):.2f}")
     for kind, group in clips.groupby("kind"):
         yes = (group["press"] == "yes").sum()
-        print(f"{kind}: judged a press in {yes} of {len(group)}")
+        print(f"{kind}: judged a triggered press in {yes} of {len(group)}")
 
 
 def _candidates(settings: Settings) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
@@ -140,8 +140,8 @@ def _candidates(settings: Settings) -> tuple[pd.DataFrame, pd.DataFrame, pd.Data
     one_joins = settings.model_copy(update={"press_min_new": 1})
     presses, near_misses, segments = [], [], []
     for match_id in match_ids(settings):
-        found = detect_presses(settings, match_id)
-        loose = detect_presses(one_joins, match_id)
+        found = detect_triggered_presses(settings, match_id)
+        loose = detect_triggered_presses(one_joins, match_id)
         presses.append(found)
         near_misses.append(loose[(loose["n_new"] == 1) & ~_close_to(loose, found)])
         segments.append(build_up_segments(settings, match_id))
