@@ -78,7 +78,7 @@ def _open_play_phases(events: pd.DataFrame) -> set[int]:
     A phase starts in open play when nothing stopped play before its first
     possession (SkillCorner's `game_interruption_before` is empty). Phases with no
     possession are left out, so they count as restarts: the cautious side, as it
-    only delays press detection.
+    only delays triggered-press detection.
 
     Args:
         events: Events of the match, in time order, as returned by `load_events`.
