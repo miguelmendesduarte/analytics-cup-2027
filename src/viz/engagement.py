@@ -1,4 +1,4 @@
-"""A press at the moment SkillCorner logs an engagement: who pressed, who it logged."""
+"""A triggered press when SkillCorner logs an engagement: who pressed, who it logged."""
 
 import pandas as pd
 from matplotlib.axes import Axes
@@ -14,7 +14,7 @@ def plot_logged_engagement(
     press: pd.Series,
     engagement: pd.Series,
 ) -> Axes:
-    """Draw the pitch when SkillCorner logs an engagement during a press.
+    """Draw the pitch when SkillCorner logs an engagement during a triggered press.
 
     Every pressing player is ringed, as in the press clips, and the player
     SkillCorner logged is named.
@@ -23,8 +23,8 @@ def plot_logged_engagement(
         match: Metadata of the match.
         tracking: The press's segment tracking, as returned by `segment_tracking`.
         events: Events of the match as returned by `load_events`, for the score.
-        press: A row of `detect_presses`.
-        engagement: A row of `press_engagements` for that press.
+        press: A row of `detect_triggered_presses`.
+        engagement: A row of `triggered_press_engagements` for that press.
 
     Returns:
         The axes, so callers can add to the drawing.

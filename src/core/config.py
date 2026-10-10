@@ -47,12 +47,12 @@ class Settings(BaseSettings):
         default=2.0,
         ge=0,
         description=(
-            "Seconds kept after a build-up phase ends, so presses that end the"
+            "Seconds kept after a build-up phase ends, so triggered presses that end the"
             " build-up are not cut off."
         ),
     )
 
-    # Press detection
+    # Triggered press detection
     press_max_active: int = Field(
         default=3,
         ge=0,
@@ -61,7 +61,7 @@ class Settings(BaseSettings):
     press_hold_seconds: float = Field(
         default=1.0,
         gt=0,
-        description="How long the defence must hold shape before a press.",
+        description="How long the defence must hold shape before a triggered press.",
     )
     press_jog_kmh: float = Field(
         default=7.0,
@@ -87,18 +87,19 @@ class Settings(BaseSettings):
     press_window_seconds: float = Field(
         default=3.0,
         gt=0,
-        description="Time after the hold within which the press must form.",
+        description="Time after the hold within which the triggered press must form.",
     )
     press_gap_seconds: float = Field(
         default=10.0,
         ge=0,
-        description="Shortest time between two presses by the same team.",
+        description="Shortest time between two triggered presses by the same team.",
     )
     press_restart_settle_seconds: float = Field(
         default=3.0,
         ge=0,
         description=(
-            "Time after a restart before a press may start, as everyone moves when"
+            "Time after a restart before a triggered press may start, as everyone"
+            " moves when"
             " play resumes."
         ),
     )
