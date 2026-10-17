@@ -28,7 +28,7 @@ from src.processing.direction import Direction, normalise_direction
 from src.processing.press import detect_triggered_presses
 from src.viz.animation import animate_play
 
-OUT_DIR = Path(__file__).resolve().parents[1] / "docs" / "blind_check"
+OUT_DIR = Path(__file__).resolve().parents[1] / "data" / "blind_check"
 SEED = 2027
 N_PRESSES, N_NEAR_MISSES, N_RANDOM = 15, 8, 7
 HALF_CLIP = 3 * FRAMES_PER_SECOND  # frames either side of the clip's centre
