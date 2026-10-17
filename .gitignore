@@ -208,10 +208,11 @@ marimo/_static/
 marimo/_lsp/
 __marimo__/
 
-# Competition data (see README for download instructions) and our outputs, except
-# the blind check, whose answers can't be rebuilt
-data/*
-!data/blind_check/
+# Competition data (see README for download instructions)
+data/matches/
+data/matches.json
+data/aggregates/
+data/bodypose/
 
 # Blind-check clips: rebuilt by `scripts/blind_check.py clips`
 data/blind_check/clips/
