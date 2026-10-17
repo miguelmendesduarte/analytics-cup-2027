@@ -144,28 +144,64 @@ def match_report(settings: Settings, match_id: int, team_id: int) -> MatchReport
         "other" when none was played in the window), the pass's `receiver`,
         `seconds_after` the pass, `n_pressing`, `peak_kmh` and `start_frame`.
     """
+    passes, presses = _match_tables(settings, match_id)
+    passes = passes[passes["defending_team_id"] == team_id]
+    presses = presses[presses["team_id"] == team_id]
+    return MatchReport(
+        situations=_count(passes, ["role", "direction"]),
+        receivers=_count(passes, ["receiver"]),
+        presses=presses[PRESS_REPORT_COLUMNS].reset_index(drop=True),
+    )
+
+
+def match_triggered_presses(settings: Settings, match_id: int) -> pd.DataFrame:
+    """Every triggered press in a match, by either team, with what came before it.
+
+    Args:
+        settings: Application settings.
+        match_id: SkillCorner match id.
+
+    Returns:
+        One row per triggered press, with the `match_id`, the pressing `team_id`,
+        `team` and `opponent` (SkillCorner's short names), then the columns of
+        `match_report`'s `presses`.
+    """
+    return _match_tables(settings, match_id)[1]
+
+
+def _match_tables(
+    settings: Settings, match_id: int
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    # The match's passes with their receivers' names, and its triggered presses
+    # with what came before each: detected once for both teams.
     match = load_match(settings, match_id)
     events = load_events(settings, match_id)
     names = {p.id: f"#{p.number} {p.short_name}" for p in match.players}
+    teams = {t.id: t for t in (match.home_team, match.away_team)}
     presses = detect_triggered_presses(settings, match_id)
-    passes = build_up_passes(settings, match_id, presses)
-    passes = passes[passes["defending_team_id"] == team_id].assign(
+    passes = build_up_passes(settings, match_id, presses).assign(
         receiver=lambda p: p["receiver_id"].map(names)
     )
-    presses = presses[presses["defending_team_id"] == team_id]
 
     window = round(settings.press_window_seconds * FRAMES_PER_SECOND)
-    pressed = passes[passes["pressed"]]
     rows = []
     for _, press in presses.iterrows():
-        start = int(press["start_frame"])
-        trigger = pressed[pressed["frame"].between(start - window, start)]
+        start, team_id = int(press["start_frame"]), int(press["defending_team_id"])
+        trigger = passes[
+            passes["pressed"]
+            & (passes["defending_team_id"] == team_id)
+            & passes["frame"].between(start - window, start)
+        ]
         clock = load_tracking(settings, match_id, start, start)["timestamp"].iloc[0]
         home, away = score_at(match, events, start)
         own, other = (home, away) if team_id == match.home_team.id else (away, home)
         state = "winning" if own > other else "losing" if own < other else "drawing"
         minutes, seconds = divmod(int(clock.total_seconds()), 60)
         rows.append({
+            "match_id": match_id,
+            "team_id": team_id,
+            "team": teams[team_id].short_name,
+            "opponent": teams[int(press["attacking_team_id"])].short_name,
             "clock": f"{minutes:02d}:{seconds:02d}",
             "score": f"{state} {own}-{other}",
             # The clock restarts at 45:00 in the second half, so 90:00 ends the match.
@@ -185,11 +221,8 @@ def match_report(settings: Settings, match_id: int, team_id: int) -> MatchReport
             "peak_kmh": round(float(press["peak_kmh"]), 1),
             "start_frame": start,
         })
-    return MatchReport(
-        situations=_count(passes, ["role", "direction"]),
-        receivers=_count(passes, ["receiver"]),
-        presses=pd.DataFrame(rows, columns=PRESS_REPORT_COLUMNS),
-    )
+    columns = ["match_id", "team_id", "team", "opponent", *PRESS_REPORT_COLUMNS]
+    return passes, pd.DataFrame(rows, columns=columns)
 
 
 def _count(passes: pd.DataFrame, by: list[str]) -> pd.DataFrame:

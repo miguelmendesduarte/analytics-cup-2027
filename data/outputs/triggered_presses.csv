@@ -1,0 +1,54 @@
+match_id,team_id,team,opponent,clock,score,minutes_left,trigger,receiver,seconds_after,n_pressing,peak_kmh,start_frame
+1899585,4177,Auckland FC,Wellington P FC,35:54,winning 1-0,54,sideways pass to centre-back,#4 S. Wootton,1.0,4,12.6,21558
+1899585,4177,Auckland FC,Wellington P FC,47:36,winning 1-0,42,backward pass to centre-back,#4 S. Wootton,0.6,6,22.7,28578
+1899585,4177,Auckland FC,Wellington P FC,63:12,winning 1-0,26,sideways pass to centre-back,#4 S. Wootton,1.2,4,17.3,40699
+1899585,867,Wellington P FC,Auckland FC,63:42,losing 0-1,26,forward pass to midfielder,#28 F. Gallegos,2.4,3,13.7,40996
+1925299,1802,Brisbane FC,Perth Glory,03:53,drawing 0-0,86,sideways pass to centre-back,#29 T. Mrčela,1.1,5,13.3,2348
+1925299,871,Perth Glory,Brisbane FC,12:26,drawing 0-0,77,sideways pass to centre-back,#4 B. Warland,1.2,4,15.5,7475
+1925299,1802,Brisbane FC,Perth Glory,42:02,drawing 0-0,47,backward pass to centre-back,#29 T. Mrčela,1.9,4,16.9,25233
+1925299,871,Perth Glory,Brisbane FC,54:24,drawing 0-0,35,sideways pass to centre-back,#15 H. Bility,1.6,2,13.0,35899
+1927964,867,Wellington P FC,Western Sydney,02:23,losing 0-1,87,sideways pass to centre-back,#4 A. Bonetig,0.5,2,10.8,1448
+1927964,867,Wellington P FC,Western Sydney,24:53,losing 0-2,65,sideways pass to centre-back,#13 D. Pelekanos,0.5,3,14.8,14941
+1927964,867,Wellington P FC,Western Sydney,25:39,losing 0-2,64,sideways pass to centre-back,#13 D. Pelekanos,0.9,3,13.0,15409
+1927964,867,Wellington P FC,Western Sydney,38:32,losing 0-2,51,backward pass to goalkeeper,#20 L. Thomas,0.9,5,14.8,23139
+1927964,867,Wellington P FC,Western Sydney,58:15,losing 0-2,31,sideways pass to centre-back,#4 A. Bonetig,2.9,5,22.3,36346
+1927964,867,Wellington P FC,Western Sydney,75:04,losing 1-3,14,other,,,4,15.1,46436
+1953632,2380,Melbourne City,CC Mariners,05:59,drawing 0-0,84,other,,,5,20.9,3605
+1953632,2380,Melbourne City,CC Mariners,16:28,drawing 0-0,73,other,,,6,20.2,9896
+1953632,2380,Melbourne City,CC Mariners,22:35,drawing 0-0,67,backward pass to centre-back,#4 T. Sainsbury,2.0,4,19.4,13565
+1953632,870,CC Mariners,Melbourne City,43:47,losing 0-1,46,sideways pass to centre-back,#27 K. Trewin,0.4,5,15.1,26286
+1953632,2380,Melbourne City,CC Mariners,45:50,winning 1-0,44,backward pass to centre-back,#4 T. Sainsbury,1.9,5,18.4,29488
+1953632,870,CC Mariners,Melbourne City,60:57,losing 0-1,29,other,,,6,33.1,38554
+1953632,2380,Melbourne City,CC Mariners,81:58,drawing 1-1,8,backward pass to centre-back,#3 B. Kaltak,0.1,4,23.0,51161
+1959846,868,Melbourne V FC,Western United,35:43,drawing 1-1,54,sideways pass to centre-back,#30 D. Leonard,1.4,3,20.9,21434
+1959846,1803,Western United,Melbourne V FC,87:16,losing 2-3,2,backward pass to goalkeeper,#25 J. Duncan,0.6,5,20.5,53335
+1986691,2902,Western Sydney,Auckland FC,24:11,drawing 0-0,65,backward pass to centre-back,#4 N. Pijnaker,2.4,5,23.0,14525
+1986691,4177,Auckland FC,Western Sydney,88:19,drawing 0-0,1,backward pass to goalkeeper,#20 L. Thomas,1.1,5,23.0,53782
+1996435,869,Sydney FC,Adelaide United,10:34,drawing 0-0,79,other,,,3,25.6,6357
+1996435,866,Adelaide United,Sydney FC,11:41,drawing 0-0,78,backward pass to goalkeeper,#12 H. Devenish-Meares,1.9,5,23.4,7027
+1996435,866,Adelaide United,Sydney FC,15:10,drawing 0-0,74,sideways pass to centre-back,#42 K. Shaw,1.2,4,16.9,9112
+1996435,866,Adelaide United,Sydney FC,19:48,drawing 0-0,70,sideways pass to centre-back,#42 K. Shaw,1.0,3,22.3,11898
+1996435,869,Sydney FC,Adelaide United,23:34,drawing 0-0,66,sideways pass to centre-back,#3 B. Vriends,0.2,5,20.5,14150
+1996435,866,Adelaide United,Sydney FC,37:21,losing 0-1,52,sideways pass to goalkeeper,#12 H. Devenish-Meares,0.4,6,13.7,22421
+1996435,869,Sydney FC,Adelaide United,69:54,winning 2-1,20,backward pass to goalkeeper,#40 E. Cox,0.7,6,15.1,42970
+2006229,1804,Macarthur FC,Melbourne City,50:46,losing 0-1,39,backward pass to centre-back,#22 G. Ferreyra,1.3,5,17.6,31954
+2006229,1804,Macarthur FC,Melbourne City,55:41,losing 0-1,34,sideways pass to goalkeeper,#33 P. Beach,2.4,3,17.6,34901
+2006229,1804,Macarthur FC,Melbourne City,63:38,losing 0-1,26,sideways pass to centre-back,#26 S. Souprayen,1.0,3,20.9,39677
+2006363,868,Melbourne V FC,CC Mariners,01:11,drawing 0-0,88,other,,,4,22.3,722
+2006363,868,Melbourne V FC,CC Mariners,04:31,drawing 0-0,85,backward pass to goalkeeper,#40 D. Peraic-Cullen,0.9,6,19.1,2726
+2006363,870,CC Mariners,Melbourne V FC,04:58,drawing 0-0,85,backward pass to centre-back,#5 B. Hamill,2.0,6,19.4,2996
+2006363,870,CC Mariners,Melbourne V FC,12:45,losing 0-1,77,other,,,5,17.6,7667
+2006363,868,Melbourne V FC,CC Mariners,59:01,winning 2-0,30,other,,,2,17.3,37378
+2006363,868,Melbourne V FC,CC Mariners,81:11,winning 2-0,8,forward pass to midfielder,#16 H. Steele,2.3,4,19.1,50677
+2007448,1802,Brisbane FC,Perth Glory,46:18,drawing 1-1,43,other,,,4,22.7,29322
+2010085,870,CC Mariners,Melbourne City,51:45,losing 0-1,38,backward pass to full-back,#13 N. Atkinson,1.8,4,13.7,33503
+2011166,868,Melbourne V FC,Wellington P FC,06:42,winning 1-0,83,sideways pass to centre-back,#4 S. Wootton,1.4,2,13.3,6321
+2011166,868,Melbourne V FC,Wellington P FC,45:27,winning 2-1,44,sideways pass to centre-back,#15 I. Hughes,0.3,3,8.6,41368
+2011166,868,Melbourne V FC,Wellington P FC,54:35,winning 3-1,35,sideways pass to centre-back,#15 I. Hughes,0.1,5,18.4,46843
+2013725,1803,Western United,Sydney FC,26:26,winning 1-0,63,sideways pass to centre-back,#16 J. King,1.4,5,25.2,19903
+2013725,869,Sydney FC,Western United,46:03,losing 0-1,43,sideways pass to centre-back,#30 D. Leonard,1.9,5,31.7,41599
+2013725,869,Sydney FC,Western United,67:12,losing 0-1,22,backward pass to centre-back,#4 J. Donachie,0.6,7,18.7,54281
+2015213,1803,Western United,Auckland FC,09:25,drawing 0-0,80,sideways pass to goalkeeper,#12 A. Paulsen,0.3,5,18.7,7861
+2015213,4177,Auckland FC,Western United,58:28,losing 0-3,31,sideways pass to centre-back,#30 D. Leonard,0.5,4,18.7,48367
+2016236,1803,Western United,Adelaide United,43:48,winning 2-1,46,sideways pass to goalkeeper,#13 M. Vartuli,0.4,5,19.1,27457
+2016236,1803,Western United,Adelaide United,54:42,winning 2-1,35,backward pass to centre-back,#3 B. Vriends,0.2,5,19.8,46887

@@ -209,7 +209,10 @@ marimo/_lsp/
 __marimo__/
 
 # Competition data (see README for download instructions)
-data/
+data/matches/
+data/matches.json
+data/aggregates/
+data/bodypose/
 
 # Blind-check clips: rebuilt by `scripts/blind_check.py clips`
-docs/blind_check/clips/
+data/blind_check/clips/

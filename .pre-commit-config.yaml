@@ -47,6 +47,7 @@ repos:
           - numpy
           - matplotlib
           - pandas-stubs
+          - click
 
   - repo: https://github.com/crate-ci/typos
     rev: v1.50.2
