@@ -99,10 +99,14 @@ class Settings(BaseSettings):
         ge=0,
         description=(
             "Time after a restart before a triggered press may start, as everyone"
-            " moves when"
-            " play resumes."
+            " moves when play resumes."
         ),
     )
+
+    @property
+    def outputs_dir(self) -> Path:
+        """Directory for the pipeline's results, rebuilt by `src.main`."""
+        return self.data_dir / "outputs"
 
 
 @lru_cache(maxsize=1)
