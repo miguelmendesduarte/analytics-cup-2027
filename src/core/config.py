@@ -67,9 +67,9 @@ class Settings(BaseSettings):
         default=7.0,
         gt=0,
         description=(
-            "The walking/jogging boundary of Bradley et al. (2009). Below it in any"
-            " direction, a player holds position; at or above it forward, he is"
-            " jogging forward."
+            "About the walking/jogging boundary of Bradley et al. (2009), who start"
+            " jogging at 7.2 km/h. Below it in any direction, a player holds"
+            " position; at or above it forward, he is jogging forward."
         ),
     )
     press_sustain_seconds: float = Field(
